@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en" class="h-full">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fee Receipt</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+  <style>
+    .receipt-pattern {
+      background-image:
+        radial-gradient(circle at 20% 80%, rgba(236, 72, 153, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(244, 114, 182, 0.08) 0%, transparent 50%);
+    }
+
+    .stamp {
+      animation: stamp-appear 0.5s ease-out;
+    }
+
+    @keyframes stamp-appear {
+      0% {
+        transform: scale(1.5) rotate(-20deg);
+        opacity: 0;
+      }
+
+      100% {
+        transform: scale(1) rotate(-12deg);
+        opacity: 1;
+      }
+    }
+
+    .watermark {
+      position: absolute;
+      font-size: 120px;
+      font-weight: 700;
+      color: rgba(236, 72, 153, 0.03);
+      transform: rotate(-30deg);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .fee-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .fee-table thead {
+      background: linear-gradient(135deg, #ec4899 0%, #f472b6 100%);
+    }
+
+    .fee-table th {
+      padding: 12px;
+      text-align: left;
+      color: white;
+      font-weight: 600;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .fee-table td {
+      padding: 12px;
+      border-bottom: 1px solid #f5f3ff;
+    }
+
+    .fee-table tbody tr:hover {
+      background-color: #fce7f3;
+    }
+
+    .fee-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+  </style>
+
+</head>
+
+<body class="h-full bg-gradient-to-br from-pink-50 via-rose-50 to-pink-100 font-body">
+  <div class="h-full w-full  p-6 md:p-10 flex items-center justify-center"><!-- Receipt Card -->
+    <div class="w-full max-w-2xl bg-white rounded-2xl shadow-2xl shadow-indigo-200/50  relative"><!-- Watermark -->
+      <div class="watermark top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+        PAID
+      </div><!-- Top Header with Institute Name -->
+      <div class="bg-gradient-to-r from-pink-500 via-rose-400 to-pink-500 py-3 px-8 text-center">
+        <p id="header-institute-name" class="text-white font-display font-bold text-lg tracking-wide">Westbrook Academy
+        </p>
+      </div><!-- Top Decorative Border -->
+      <div class="h-2 bg-gradient-to-r from-pink-500 via-rose-400 to-pink-500"></div><!-- Header Section -->
+      <div class="receipt-pattern px-8 pt-8 pb-6 border-b border-dashed border-slate-200 relative">
+        <!-- Logo & Institution -->
+        <div class="flex items-center gap-4 mb-4">
+          <div
+            class="w-16 h-16 bg-gradient-to-br from-pink-500 to-rose-400 rounded-xl flex items-center justify-center shadow-lg shadow-pink-300/50">
+            <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 14l9-5-9-5-9 5 9 5z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M12 14v7m0-7L5.5 9.5M12 14l6.5-4.5M5.5 9.5v5M18.5 9.5v5" />
+            </svg>
+          </div>
+          <div>
+            <h1 id="institution-name" class="text-2xl font-display font-bold text-slate-800">Westbrook Academy</h1>
+            <p class="text-slate-500 text-sm">Excellence in Education Since 1985</p>
+          </div>
+        </div><!-- Receipt Title -->
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-lg font-semibold text-pink-600 uppercase tracking-wider">Fee Receipt</h2>
+            <p class="text-slate-400 text-sm">Official Payment Document</p>
+          </div>
+          <div class="text-right">
+            <p class="text-xs text-slate-400 uppercase tracking-wide">Receipt No.</p>
+            <p id="receipt-number" class="text-xl font-bold text-slate-800 font-display">#RCP-2024-0847</p>
+          </div>
+        </div><!-- Paid Stamp -->
+        <div
+          class="stamp absolute top-6 right-8 border-4 border-emerald-500 text-emerald-500 px-4 py-1 rounded-lg font-bold text-xl tracking-wider opacity-80">
+          PAID
+        </div>
+      </div><!-- Student & Date Info -->
+      <div class="px-8 py-6 bg-slate-50/50 grid grid-cols-2 gap-6 border-b border-slate-100">
+        <div>
+          <p class="text-xs text-slate-400 uppercase tracking-wide mb-1">Student Name</p>
+          <p id="student-name" class="text-lg font-semibold text-slate-800">Alexandra Mitchell</p>
+          <p class="text-sm text-slate-500">Roll No: WA-2024-156</p>
+        </div>
+        <div>
+          <p class="text-xs text-slate-400 uppercase tracking-wide mb-1">Class / Section</p>
+          <p class="text-lg font-semibold text-slate-800">Grade 10 - A</p>
+          <p class="text-sm text-slate-500">Academic Year: 2024-25</p>
+        </div>
+        <div>
+          <p class="text-xs text-slate-400 uppercase tracking-wide mb-1">Payment Date</p>
+          <p class="text-lg font-semibold text-slate-800">January 15, 2025</p>
+        </div>
+        <div>
+          <p class="text-xs text-slate-400 uppercase tracking-wide mb-1">Payment Method</p>
+          <p class="text-lg font-semibold text-slate-800">Online Transfer</p>
+        </div>
+      </div><!-- Fee Breakdown -->
+      <div class="px-8 py-6">
+        <h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-4">Fee Breakdown</h3>
+        <div class="overflow-x-auto">
+          <table class="fee-table">
+            <thead>
+              <tr>
+                <th>Description</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="text-slate-700">Tuition Fee</td>
+                <td class="text-right font-semibold text-slate-800">$2,500.00</td>
+              </tr>
+              <tr>
+                <td class="text-slate-700">Laboratory Fee</td>
+                <td class="text-right font-semibold text-slate-800">$350.00</td>
+              </tr>
+              <tr>
+                <td class="text-slate-700">Library &amp; Resources</td>
+                <td class="text-right font-semibold text-slate-800">$150.00</td>
+              </tr>
+              <tr>
+                <td class="text-slate-700">Sports &amp; Activities</td>
+                <td class="text-right font-semibold text-slate-800">$200.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div><!-- Total -->
+        <div class="mt-6 pt-4 border-t-2 border-slate-200">
+          <div class="flex justify-between items-center"><span class="text-lg text-slate-600">Total Amount</span> <span
+              class="text-3xl font-display font-bold bg-gradient-to-r from-pink-500 to-rose-400 bg-clip-text text-transparent">$3,200.00</span>
+          </div>
+          <p class="text-slate-400 text-sm mt-1 text-right">Three Thousand Two Hundred Dollars Only</p>
+        </div>
+      </div><!-- Footer -->
+      <div class="px-8 py-6 bg-gradient-to-r from-slate-50 to-indigo-50 border-t border-slate-100">
+        <div class="flex justify-between items-end">
+          <div>
+            <p class="text-xs text-slate-400 mb-2">Transaction ID: TXN-89274651832</p>
+            <p class="text-xs text-slate-400">This is a computer-generated receipt and does not require a signature.</p>
+          </div>
+          <div class="text-center">
+            <div class="w-24 h-12 border-b-2 border-slate-300 mb-1"></div>
+            <p class="text-xs text-slate-400">Authorized Signature</p>
+          </div>
+        </div>
+      </div><!-- Bottom Decorative Border -->
+      <div class="h-2 bg-gradient-to-r from-pink-500 via-rose-400 to-pink-500"></div>
+    </div>
+  </div>
+
+</html>
